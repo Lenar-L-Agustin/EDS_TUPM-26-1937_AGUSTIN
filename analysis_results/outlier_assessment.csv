@@ -1,0 +1,5 @@
+Variable,Count Assessed,Q1,Q3,IQR,Lower IQR Fence,Upper IQR Fence,Flagged Outliers,Flagged Percentage,Retained Observations,Handling
+range,365775,6559.0,23888.0,17329.0,-19434.5,49881.5,18945,5.179413573918393,365775,All observations retained
+intensity,365775,73.0,369.0,296.0,-371.0,813.0,7319,2.0009568723942315,365775,All observations retained
+reflectivity,365775,1320.0,6231.0,4911.0,-6046.5,13597.5,5504,1.5047501879570775,365775,All observations retained
+ambient_light,365775,244.0,444.0,200.0,-56.0,744.0,10555,2.8856537488893443,365775,All observations retained

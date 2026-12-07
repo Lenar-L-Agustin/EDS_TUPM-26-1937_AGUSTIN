@@ -1,0 +1,1211 @@
+
+{% extends "base.html" %}
+
+{% block title %}LiDAR Analysis Dashboard | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- ========================================== -->
+    <!-- 1. DASHBOARD HEADER -->
+    <!-- ========================================== -->
+
+    <div class="mb-4">
+        <h1>LiDAR Analysis Dashboard</h1>
+
+        <p class="text-muted">
+            Analysis of LiDAR Return Signal Strength in Relation
+            to Measurement Range and Ambient-Light Conditions
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-primary">AUT-01</span>
+            <span class="badge bg-secondary">Ouster OS1-64</span>
+            <span class="badge bg-secondary">Research Dataset</span>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 2. DATASET OVERVIEW -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Dataset Overview</h3>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6 class="text-muted">Valid Returns (Sample)</h6>
+                <h3>365,775</h3>
+                <small class="text-muted">
+                    Randomly sampled valid returns
+                </small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6 class="text-muted">Recorded Scans</h6>
+                <h3>1,342</h3>
+                <small class="text-muted">
+                    Processed LiDAR scans
+                </small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6 class="text-muted">Dataset Duration</h6>
+                <h3>134.3 sec</h3>
+                <small class="text-muted">
+                    Recorded observation period
+                </small>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card p-3 h-100">
+                <h6 class="text-muted">Sampling Rate</h6>
+                <h3>1%</h3>
+                <small class="text-muted">
+                    Reproducible analytical sample
+                </small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 3. DATASET INFORMATION -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Dataset Information</h3>
+
+    <div class="card p-4 mb-5">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <h5>Dataset Source</h5>
+
+                <p class="mb-1">
+                    <strong>Dataset:</strong>
+                    Ouster LiDAR Drives
+                </p>
+
+                <p class="mb-1">
+                    <strong>Repository:</strong>
+                    AD-Assurance-Lab/ouster-lidar-drives
+                </p>
+
+                <p class="mb-1">
+                    <strong>Collection:</strong>
+                    Highway 2020
+                </p>
+
+                <p class="mb-0">
+                    <strong>Sensor:</strong>
+                    Ouster OS1-64
+                </p>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h5>Measurement Variables</h5>
+
+                <ul class="mb-0">
+                    <li>
+                        <strong>Range:</strong>
+                        Distance between the sensor and measured point
+                    </li>
+
+                    <li>
+                        <strong>Intensity:</strong>
+                        Received LiDAR return signal-strength measurement
+                    </li>
+
+                    <li>
+                        <strong>Reflectivity:</strong>
+                        Calibrated reflectivity measurement
+                    </li>
+
+                    <li>
+                        <strong>Ambient Light:</strong>
+                        Ambient-light measurement represented by the
+                        dataset's noise field
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="small text-muted mb-0">
+            The analysis uses valid returns identified by
+            range_mm greater than zero. A reproducible 1% random
+            sample with seed 42 was used for the point-level
+            statistical analysis.
+        </p>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 4. MEASUREMENT UNITS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Measurement Reference</h3>
+
+    <div class="card p-3 mb-5">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Dataset Field</th>
+                        <th>Measurement Unit</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Range</td>
+                        <td>range_mm</td>
+                        <td>Millimetres (mm)</td>
+                        <td>Distance from sensor to measured point</td>
+                    </tr>
+
+                    <tr>
+                        <td>Intensity</td>
+                        <td>intensity</td>
+                        <td>Sensor measurement values</td>
+                        <td>Received return signal-strength indicator</td>
+                    </tr>
+
+                    <tr>
+                        <td>Reflectivity</td>
+                        <td>reflectivity</td>
+                        <td>Calibrated sensor values</td>
+                        <td>Surface reflectivity measurement</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ambient Light</td>
+                        <td>noise</td>
+                        <td>Dataset-specific sensor values</td>
+                        <td>Ambient-light measurement in this dataset</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-muted">
+            Intensity, reflectivity, and ambient-light values are
+            presented in their recorded sensor-value scales.
+            They should not be interpreted as physical units
+            unless supported by the dataset documentation.
+        </small>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 5. DESCRIPTIVE STATISTICS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Descriptive Statistics</h3>
+
+    <div class="card p-3 mb-5">
+
+        <p class="text-muted">
+            Summary statistics describe the distribution,
+            central tendency, and variability of the four
+            analysed measurement variables.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Count</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                        <th>Mean</th>
+                        <th>Variance</th>
+                        <th>Standard Deviation</th>
+                        <th>Median</th>
+                        <th>Q1</th>
+                        <th>Q3</th>
+                        <th>IQR</th>
+                        <th>Skewness</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in statistics %}
+
+                    <tr>
+                        <td>{{ row['Variable'] }}</td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['Count']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Minimum']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Maximum']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Mean']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Variance']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Standard Deviation']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Median']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['25th Percentile']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['75th Percentile']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['IQR']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.4f"|format(row['Skewness']) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-muted">
+            Statistics are calculated using the reproducible
+            1% random sample of valid LiDAR returns.
+        </small>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 6. OUTLIER ASSESSMENT -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Outlier Assessment</h3>
+
+    <div class="card p-3 mb-5">
+
+        <p class="text-muted">
+            Potential outliers are identified using the
+            Interquartile Range (IQR) method. Values outside
+            the calculated fences are flagged for examination.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Count Assessed</th>
+                        <th>Q1</th>
+                        <th>Q3</th>
+                        <th>IQR</th>
+                        <th>Lower Fence</th>
+                        <th>Upper Fence</th>
+                        <th>Flagged Outliers</th>
+                        <th>Flagged Percentage</th>
+                        <th>Retained Observations</th>
+                        <th>Handling</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in outliers %}
+
+                    <tr>
+                        <td>{{ row['Variable'] }}</td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['Count Assessed']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Q1']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Q3']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['IQR']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Lower IQR Fence']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.2f}".format(row['Upper IQR Fence']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['Flagged Outliers']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['Flagged Percentage']) }}%
+                        </td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['Retained Observations']) }}
+                        </td>
+
+                        <td>
+                            {{ row['Handling'] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0">
+
+            <strong>Interpretation:</strong>
+
+            Observations outside the IQR fences are flagged
+            for review. They are retained because statistical
+            outliers are not necessarily invalid measurements.
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 7. CORRELATION ANALYSIS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Correlation Analysis</h3>
+
+    <div class="card p-3 mb-5">
+
+        <p class="text-muted">
+            Pearson correlation coefficients describe the
+            direction and strength of linear associations
+            between selected measurement variables.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Variable 1</th>
+                        <th>Variable 2</th>
+                        <th>Pearson Correlation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in correlations %}
+
+                    <tr>
+                        <td>{{ row['Variable 1'] }}</td>
+
+                        <td>{{ row['Variable 2'] }}</td>
+
+                        <td>
+                            {{ "%.4f"|format(row['Pearson Correlation']) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-muted">
+            Correlation coefficients range from -1 to +1.
+            Correlation does not establish causation.
+        </small>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 8. GROUP COMPARISONS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Group Comparisons</h3>
+
+    <div class="card p-3 mb-5">
+
+        <p class="text-muted">
+            Return intensity is compared across measurement-range
+            and ambient-light groups.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Grouping</th>
+                        <th>Group</th>
+                        <th>Count</th>
+                        <th>Mean Intensity</th>
+                        <th>Standard Deviation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in groups %}
+
+                    <tr>
+                        <td>{{ row['Grouping'] }}</td>
+
+                        <td>{{ row['Group'] }}</td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['Count']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['Mean Intensity']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['Standard Deviation']) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 9. STATIC VISUALIZATIONS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Statistical Visualizations</h3>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-lg-6">
+
+            <div class="card p-3 h-100">
+
+                <h5>1. Range vs. Return Intensity</h5>
+
+                <p class="text-muted small">
+                    Examines the relationship between measurement
+                    distance and LiDAR return signal strength.
+                </p>
+
+                <img
+                    src="{{ url_for('analysis_image', filename='range_intensity.png') }}"
+                    class="img-fluid rounded"
+                    loading="lazy"
+                    alt="Scatter plot showing measurement range against return intensity"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-6">
+
+            <div class="card p-3 h-100">
+
+                <h5>2. Return Intensity by Range Group</h5>
+
+                <p class="text-muted small">
+                    Compares average return intensity across
+                    near, medium, far, and very far measurements.
+                </p>
+
+                <img
+                    src="{{ url_for('analysis_image', filename='range_groups.png') }}"
+                    class="img-fluid rounded"
+                    loading="lazy"
+                    alt="Comparison of return intensity across range groups"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-6">
+
+            <div class="card p-3 h-100">
+
+                <h5>3. Return Intensity by Ambient-Light Group</h5>
+
+                <p class="text-muted small">
+                    Compares average return intensity under
+                    different ambient-light measurement groups.
+                </p>
+
+                <img
+                    src="{{ url_for('analysis_image', filename='ambient_groups.png') }}"
+                    class="img-fluid rounded"
+                    loading="lazy"
+                    alt="Comparison of return intensity across ambient-light groups"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 10. ANIMATED VISUALIZATIONS -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Temporal Visualizations</h3>
+
+    <div class="row g-4 mb-5">
+
+
+        <!-- INTENSITY ANIMATION -->
+
+        <div class="col-lg-6">
+
+            <div class="card p-3 h-100">
+
+                <h5>4. Return Intensity Over Time</h5>
+
+                <p class="text-muted small">
+                    Shows changes in average LiDAR return
+                    intensity throughout the recorded scans.
+                </p>
+
+                <img
+                    id="intensityAnimation"
+                    src="{{ url_for('analysis_image', filename='intensity_over_time.gif') }}"
+                    rel:animated_src="{{ url_for('analysis_image', filename='intensity_over_time.gif') }}"
+                    rel:auto_play="0"
+                    class="img-fluid rounded"
+                    alt="Animated return intensity over time"
+                >
+
+                <div class="animation-controls mt-3">
+
+                    <input
+                        type="range"
+                        class="form-range"
+                        id="intensityTimeline"
+                        min="0"
+                        max="100"
+                        value="0"
+                        step="1"
+                        aria-label="Return intensity animation timeline"
+                        oninput="seekAnimation('intensityAnimation', this.value)"
+                    >
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm"
+                                onclick="controlAnimation('intensityAnimation', 'play')"
+                                aria-label="Play intensity animation">
+                                Play
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                onclick="controlAnimation('intensityAnimation', 'pause')"
+                                aria-label="Pause intensity animation">
+                                Pause
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-light btn-sm"
+                                onclick="controlAnimation('intensityAnimation', 'restart')"
+                                aria-label="Restart intensity animation">
+                                Restart
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="text-muted"
+                            id="intensityAnimationStatus"
+                            aria-live="polite">
+                            Loading...
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AMBIENT LIGHT ANIMATION -->
+
+        <div class="col-lg-6">
+
+            <div class="card p-3 h-100">
+
+                <h5>5. Ambient-Light and Intensity Over Time</h5>
+
+                <p class="text-muted small">
+                    Shows temporal changes in ambient-light
+                    measurements and return intensity.
+                </p>
+
+                <img
+                    id="ambientAnimation"
+                    src="{{ url_for('analysis_image', filename='ambient_intensity_over_time.gif') }}"
+                    rel:animated_src="{{ url_for('analysis_image', filename='ambient_intensity_over_time.gif') }}"
+                    rel:auto_play="0"
+                    class="img-fluid rounded"
+                    alt="Animated ambient-light and return intensity over time"
+                >
+
+                <div class="animation-controls mt-3">
+
+                    <input
+                        type="range"
+                        class="form-range"
+                        id="ambientTimeline"
+                        min="0"
+                        max="100"
+                        value="0"
+                        step="1"
+                        aria-label="Ambient-light animation timeline"
+                        oninput="seekAnimation('ambientAnimation', this.value)"
+                    >
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm"
+                                onclick="controlAnimation('ambientAnimation', 'play')"
+                                aria-label="Play ambient-light animation">
+                                Play
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm"
+                                onclick="controlAnimation('ambientAnimation', 'pause')"
+                                aria-label="Pause ambient-light animation">
+                                Pause
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-light btn-sm"
+                                onclick="controlAnimation('ambientAnimation', 'restart')"
+                                aria-label="Restart ambient-light animation">
+                                Restart
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="text-muted"
+                            id="ambientAnimationStatus"
+                            aria-live="polite">
+                            Loading...
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 11. SCAN TIMELINE -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Scan Timeline</h3>
+
+    <div class="card p-3 mb-5">
+
+        <p class="text-muted small">
+            Per-scan measurements showing the progression
+            of the LiDAR recording.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-striped table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Timestamp (ns)</th>
+                        <th>Valid Points</th>
+                        <th>Mean Range (m)</th>
+                        <th>Mean Intensity</th>
+                        <th>Mean Ambient Light</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in timeline[:20] %}
+
+                    <tr>
+                        <td>{{ row['scan_id'] }}</td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['timestamp_ns']) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,.0f}".format(row['valid_points']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['mean_range_m']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['mean_intensity']) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row['mean_ambient_light']) }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <small class="text-muted">
+            Showing the first 20 of {{ timeline|length }} recorded scans.
+            Timestamps are presented in their original nanosecond scale.
+        </small>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 12. RESEARCH INTERPRETATION -->
+    <!-- ========================================== -->
+
+    <h3 class="mb-3">Research Interpretation</h3>
+
+    <div class="card p-4 mb-4">
+
+
+        <h5>Range and Return Intensity</h5>
+
+        <p>
+            The analysis indicates a negative linear association
+            between measurement range and return intensity.
+            The Pearson correlation coefficient is approximately
+            -0.4263.
+        </p>
+
+        <p>
+            Mean return intensity also decreases across the
+            defined range groups. This suggests that more distant
+            measurements tend to have lower recorded return
+            intensity in the analysed sample.
+        </p>
+
+        <hr>
+
+
+        <h5>Ambient-Light Conditions</h5>
+
+        <p>
+            Ambient-light measurements exhibit a positive
+            association with return intensity in this dataset.
+            The Pearson correlation coefficient is approximately
+            +0.4778.
+        </p>
+
+        <p>
+            This is an observed relationship within the collected
+            dataset. It does not establish that increased ambient
+            light causes higher return intensity.
+        </p>
+
+        <hr>
+
+
+        <h5>Distribution and Skewness</h5>
+
+        <p>
+            All four analysed variables exhibit positive skewness.
+            This indicates distributions with longer right tails.
+            Intensity, reflectivity, and ambient-light measurements
+            show particularly pronounced positive skewness.
+        </p>
+
+        <hr>
+
+
+        <h5>Outlier Assessment</h5>
+
+        <p>
+            Potential outliers were identified using the
+            Interquartile Range method. Measurements outside
+            the calculated fences were flagged for review but
+            retained in the analysis.
+        </p>
+
+        <p>
+            This approach avoids automatically discarding
+            potentially meaningful LiDAR measurements merely
+            because they are statistically unusual.
+        </p>
+
+        <hr>
+
+
+        <h5>Important Measurement Limitations</h5>
+
+        <ul>
+            <li>
+                Return intensity is treated as a signal-strength
+                indicator, not as a direct LiDAR confidence measurement.
+            </li>
+
+            <li>
+                The dataset's noise field represents the ambient-light
+                measurement used in this study.
+            </li>
+
+            <li>
+                Surface reflectivity, material properties, incidence
+                angle, and scene composition may influence the observed
+                relationships.
+            </li>
+
+            <li>
+                The analysis uses a 1% random sample for point-level
+                statistical analysis.
+            </li>
+
+            <li>
+                Observations from the same scan may be related.
+                Therefore, point-level associations should not
+                automatically be interpreted as independent
+                experimental evidence.
+            </li>
+        </ul>
+
+        <p class="mb-0">
+            The findings describe statistical associations
+            within the selected dataset and should not be
+            interpreted as proof of causation.
+        </p>
+
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 13. DASHBOARD FOOTNOTE -->
+    <!-- ========================================== -->
+
+    <div class="text-muted small border-top pt-3 mb-3">
+
+        <p class="mb-1">
+            <strong>Research Project:</strong>
+            AUT-01
+        </p>
+
+        <p class="mb-0">
+            This dashboard presents descriptive and exploratory
+            analysis of LiDAR return measurements. Results are
+            based on the processed dataset and analytical sample
+            described above.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================== -->
+<!-- 14. GIF PLAYER LIBRARY -->
+<!-- ========================================== -->
+
+<script src="https://cdn.jsdelivr.net/gh/buzzfeed/libgif-js@master/libgif.js"></script>
+
+
+<!-- ========================================== -->
+<!-- 15. ANIMATION CONTROLS -->
+<!-- ========================================== -->
+
+<script>
+
+    const animationPlayers = {};
+
+
+    function initializeAnimation(imageId, statusId, timelineId) {
+
+        const image = document.getElementById(imageId);
+        const status = document.getElementById(statusId);
+        const timeline = document.getElementById(timelineId);
+
+        if (!image || !status || !timeline) return;
+
+        if (typeof SuperGif === 'undefined') {
+
+            status.textContent = 'Animation library failed to load.';
+            return;
+
+        }
+
+        const player = new SuperGif({
+
+            gif: image,
+            auto_play: false,
+            loop_mode: true
+
+        });
+
+
+        animationPlayers[imageId] = {
+
+            player: player,
+            loaded: false,
+            timer: null
+
+        };
+
+
+        player.load(function () {
+
+            const animation = animationPlayers[imageId];
+
+            animation.loaded = true;
+
+
+            const canvas = player.get_canvas();
+
+            canvas.classList.add('img-fluid', 'rounded');
+
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            canvas.style.display = 'block';
+
+
+            const totalFrames = player.get_length();
+
+            timeline.min = 0;
+            timeline.max = Math.max(0, totalFrames - 1);
+            timeline.value = 0;
+
+
+            player.pause();
+
+            status.textContent = 'Paused';
+
+
+            animation.timer = setInterval(function () {
+
+                if (!animation.loaded) return;
+
+                const currentFrame = player.get_current_frame();
+
+                timeline.value = currentFrame;
+
+            }, 100);
+
+        });
+
+    }
+
+
+    function controlAnimation(imageId, action) {
+
+        const animation = animationPlayers[imageId];
+
+        if (!animation || !animation.loaded) return;
+
+
+        const player = animation.player;
+
+
+        const statusId = imageId === 'intensityAnimation'
+            ? 'intensityAnimationStatus'
+            : 'ambientAnimationStatus';
+
+
+        const timelineId = imageId === 'intensityAnimation'
+            ? 'intensityTimeline'
+            : 'ambientTimeline';
+
+
+        const status = document.getElementById(statusId);
+
+        const timeline = document.getElementById(timelineId);
+
+
+        if (action === 'play') {
+
+            player.play();
+
+            status.textContent = 'Playing';
+
+        }
+
+        else if (action === 'pause') {
+
+            player.pause();
+
+            timeline.value = player.get_current_frame();
+
+            status.textContent = 'Paused';
+
+        }
+
+        else if (action === 'restart') {
+
+            player.pause();
+
+            player.move_to(0);
+
+            timeline.value = 0;
+
+            player.play();
+
+            status.textContent = 'Playing from beginning';
+
+        }
+
+    }
+
+
+    function seekAnimation(imageId, frame) {
+
+        const animation = animationPlayers[imageId];
+
+        if (!animation || !animation.loaded) return;
+
+
+        const player = animation.player;
+
+        player.pause();
+
+        player.move_to(Number(frame));
+
+
+        const statusId = imageId === 'intensityAnimation'
+            ? 'intensityAnimationStatus'
+            : 'ambientAnimationStatus';
+
+
+        document.getElementById(statusId).textContent = 'Paused';
+
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        initializeAnimation(
+            'intensityAnimation',
+            'intensityAnimationStatus',
+            'intensityTimeline'
+        );
+
+
+        initializeAnimation(
+            'ambientAnimation',
+            'ambientAnimationStatus',
+            'ambientTimeline'
+        );
+
+    });
+
+</script>
+
+{% endblock %}

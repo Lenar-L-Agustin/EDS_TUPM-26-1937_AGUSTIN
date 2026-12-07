@@ -1,0 +1,5 @@
+Variable 1,Variable 2,Pearson Correlation
+range,intensity,-0.42625061667343284
+ambient_light,intensity,0.4778480223900038
+reflectivity,intensity,0.0956753629569036
+range,ambient_light,0.02930214718032288

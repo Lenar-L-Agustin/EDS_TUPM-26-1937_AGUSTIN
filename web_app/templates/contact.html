@@ -1,0 +1,148 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Project Information | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRO -->
+<section class="contact-hero">
+
+    <span class="section-tag">PROJECT INFORMATION</span>
+
+    <h2>
+        Behind the
+        <span>Research</span>
+    </h2>
+
+    <p>
+        A data-driven exploration of LiDAR return signal behaviour,
+        statistical relationships, and sensor measurements.
+    </p>
+
+</section>
+
+
+<!-- PROJECT IDENTITY -->
+<section class="contact-section">
+
+    <div class="contact-panel project-identity">
+
+        <div class="contact-symbol">
+            <div class="contact-radar">
+                <span></span>
+            </div>
+        </div>
+
+        <div>
+            <span class="section-tag">PROJECT NAME</span>
+            <h2>LiDAR Insight</h2>
+            <p>
+                LiDAR Return Signal Analysis
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT DETAILS -->
+<section class="contact-section">
+
+    <div class="contact-heading">
+        <span class="section-tag">PROJECT DETAILS</span>
+        <h2>Research Overview</h2>
+    </div>
+
+    <div class="contact-info-grid">
+
+        <div class="contact-info-card">
+            <span class="info-number">01</span>
+            <h3>Research Focus</h3>
+            <p>
+                Investigating the relationship between LiDAR return
+                intensity, measurement range, and ambient-light
+                measurements.
+            </p>
+        </div>
+
+        <div class="contact-info-card">
+            <span class="info-number">02</span>
+            <h3>Data Source</h3>
+            <p>
+                Ouster LiDAR Drives dataset, using a recorded
+                highway driving sequence.
+            </p>
+        </div>
+
+        <div class="contact-info-card">
+            <span class="info-number">03</span>
+            <h3>Technology</h3>
+            <p>
+                Python, Flask, Pandas, NumPy, Matplotlib,
+                and SQLite.
+            </p>
+        </div>
+
+        <div class="contact-info-card">
+            <span class="info-number">04</span>
+            <h3>Purpose</h3>
+            <p>
+                Present statistical findings through an interactive
+                web-based research dashboard.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY STACK -->
+<section class="contact-section">
+
+    <div class="contact-heading">
+        <span class="section-tag">DEVELOPMENT STACK</span>
+        <h2>Built With</h2>
+    </div>
+
+    <div class="technology-list">
+
+        <span>Python</span>
+        <span>Flask</span>
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>Bootstrap</span>
+        <span>Pandas</span>
+        <span>NumPy</span>
+        <span>Matplotlib</span>
+        <span>SQLite</span>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="contact-disclaimer">
+
+    <span class="section-tag">RESEARCH NOTE</span>
+
+    <h2>Data Before Assumptions.</h2>
+
+    <p>
+        The visualizations and statistical results presented
+        by this platform are intended for exploratory analysis.
+        Observed relationships should not automatically be
+        interpreted as causal effects or direct measurements
+        of LiDAR confidence.
+    </p>
+
+    <a href="{{ url_for('about') }}">
+        Learn more about the research →
+    </a>
+
+</section>
+
+{% endblock %}

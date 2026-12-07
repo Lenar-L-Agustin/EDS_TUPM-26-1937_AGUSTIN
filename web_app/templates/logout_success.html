@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Signed Out | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<style>
+    .logout-card {
+        max-width: 600px;
+        margin: 60px auto;
+        padding: 50px 30px;
+        text-align: center;
+        animation: fadeSlideIn 0.8s ease-out;
+    }
+
+    .logout-icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 25px;
+        border: 3px solid #198754;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #198754;
+        font-size: 48px;
+        font-weight: bold;
+        animation: iconPop 0.6s ease-out 0.2s both;
+    }
+
+    .logout-card h2 {
+        margin-bottom: 15px;
+    }
+
+    .logout-card p {
+        color: #888;
+    }
+
+    .logout-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    @keyframes fadeSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes iconPop {
+        from {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .logout-card,
+        .logout-icon {
+            animation: none;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <div class="card logout-card">
+
+        <div class="logout-icon" aria-hidden="true">
+            ✓
+        </div>
+
+        <h2>Signed Out Successfully</h2>
+
+        <p>
+            Thank you for visiting LiDAR Insight.
+            Your session has ended successfully.
+        </p>
+
+        <p>
+            You may sign in again whenever you are ready.
+        </p>
+
+        <div class="logout-actions">
+
+            <a href="{{ url_for('login') }}"
+               class="btn btn-primary">
+                Sign In Again
+            </a>
+
+            <a href="{{ url_for('home') }}"
+               class="btn btn-outline-secondary">
+                Return Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

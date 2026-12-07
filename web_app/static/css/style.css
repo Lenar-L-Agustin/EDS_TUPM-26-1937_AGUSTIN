@@ -1,0 +1,1678 @@
+
+/* =========================================================
+   LIDAR RESEARCH DASHBOARD — VISUAL THEME
+   ========================================================= */
+
+/* ---------- 1. DESIGN VARIABLES ---------- */
+
+:root {
+    --bg-main: #0b1118;
+    --bg-secondary: #111c26;
+    --bg-panel: #172532;
+    --bg-panel-light: #203442;
+
+    --accent-cyan: #35d5e8;
+    --accent-blue: #388bff;
+    --accent-orange: #ff9b54;
+
+    --text-main: #edf5f7;
+    --text-muted: #9aadb8;
+
+    --border-color: rgba(130, 170, 190, 0.18);
+
+    --radius: 14px;
+    --transition: 0.25s ease;
+}
+
+
+/* ---------- 2. GLOBAL STYLING ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text-main);
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(53, 213, 232, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(56, 139, 255, 0.07),
+            transparent 30%
+        ),
+        var(--bg-main);
+
+    line-height: 1.6;
+}
+
+
+/* ---------- 3. PAGE ENTRANCE ANIMATION ---------- */
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: pageEntrance 0.65s ease both;
+}
+
+
+/* ---------- 4. HEADER ---------- */
+
+header {
+    position: relative;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: rgba(17, 28, 38, 0.92);
+    border-bottom: 1px solid var(--border-color);
+
+    backdrop-filter: blur(14px);
+}
+
+header img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- 5. NAVIGATION ---------- */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 5%;
+
+    background: rgba(11, 17, 24, 0.85);
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+
+    padding: 9px 16px;
+    border-radius: 8px;
+
+    font-size: 0.93rem;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--accent-cyan);
+    background: rgba(53, 213, 232, 0.09);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- 6. MAIN CONTENT ---------- */
+
+main {
+    width: min(1200px, 92%);
+    margin: 40px auto;
+    min-height: 60vh;
+}
+
+h2, h3, h4 {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+
+/* ---------- 7. PANELS AND CARDS ---------- */
+
+.card,
+.panel,
+.dashboard-card,
+.stat-card,
+.graph-card,
+.chart-card {
+    background: linear-gradient(
+        145deg,
+        var(--bg-panel),
+        rgba(23, 37, 50, 0.82)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    padding: 22px;
+    margin-bottom: 24px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.card:hover,
+.panel:hover,
+.dashboard-card:hover,
+.stat-card:hover,
+.graph-card:hover,
+.chart-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(53, 213, 232, 0.4);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ---------- 8. GRAPH POP-UP ANIMATION ---------- */
+
+@keyframes graphPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(22px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.025) translateY(-3px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Graphs inside cards and dashboard content */
+
+.graph-card img,
+.chart-card img,
+.dashboard-card img,
+main img[src$=".png"],
+main img[src$=".gif"] {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 14px auto;
+
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+
+    animation: graphPop 0.75s cubic-bezier(
+        0.2, 0.8, 0.2, 1
+    ) both;
+}
+
+/* Stagger graph animations */
+
+main img[src$=".png"]:nth-of-type(2),
+main img[src$=".gif"]:nth-of-type(2) {
+    animation-delay: 0.12s;
+}
+
+main img[src$=".png"]:nth-of-type(3),
+main img[src$=".gif"]:nth-of-type(3) {
+    animation-delay: 0.24s;
+}
+
+.graph-card img:hover,
+.chart-card img:hover,
+.dashboard-card img:hover {
+    transform: scale(1.015);
+    border-color: var(--accent-cyan);
+    transition: 0.3s ease;
+}
+
+
+/* ---------- 9. TABLES ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 28px;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: var(--bg-secondary);
+}
+
+th {
+    color: var(--accent-cyan);
+    background: var(--bg-panel-light);
+
+    font-weight: 700;
+    text-align: left;
+}
+
+th, td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    color: var(--text-muted);
+}
+
+tr {
+    transition: background var(--transition);
+}
+
+tbody tr:hover {
+    background: rgba(53, 213, 232, 0.06);
+}
+
+
+/* ---------- 10. FORMS: LOGIN AND REGISTER ---------- */
+
+main form {
+    position: relative;
+    max-width: 480px;
+    margin: 35px auto;
+    padding: 35px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(32, 52, 66, 0.95),
+        rgba(17, 28, 38, 0.98)
+    );
+
+    border: 1px solid rgba(53, 213, 232, 0.2);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(53, 213, 232, 0.06);
+
+    animation: pageEntrance 0.7s ease both;
+}
+
+main form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent-cyan),
+        var(--accent-blue),
+        transparent
+    );
+}
+
+main form label {
+    display: block;
+    margin: 17px 0 7px;
+
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+main form input:not([type="submit"]):not([type="hidden"]),
+main form select,
+main form textarea {
+    width: 100%;
+    padding: 13px 14px;
+
+    color: var(--text-main);
+    background: rgba(7, 13, 19, 0.75);
+
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    outline: none;
+    transition: var(--transition);
+}
+
+main form input:focus,
+main form select:focus,
+main form textarea:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(53, 213, 232, 0.12);
+    background: rgba(7, 13, 19, 0.95);
+}
+
+main form input::placeholder {
+    color: #718692;
+}
+
+
+/* ---------- 11. BUTTONS ---------- */
+
+button,
+input[type="submit"],
+.btn {
+    display: inline-block;
+
+    padding: 11px 20px;
+    margin-top: 12px;
+
+    color: #06151b !important;
+    background: linear-gradient(
+        110deg,
+        var(--accent-cyan),
+        var(--accent-blue)
+    );
+
+    border: none;
+    border-radius: 9px;
+
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        filter var(--transition);
+}
+
+button:hover,
+input[type="submit"]:hover,
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(53, 213, 232, 0.22);
+    filter: brightness(1.1);
+}
+
+
+/* ---------- 12. FLASH MESSAGES ---------- */
+
+.alert,
+.flash-message {
+    padding: 13px 16px;
+    margin: 14px 0;
+
+    color: var(--text-main);
+    background: rgba(53, 213, 232, 0.09);
+
+    border: 1px solid rgba(53, 213, 232, 0.25);
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: 8px;
+
+    animation: pageEntrance 0.4s ease both;
+}
+
+
+/* ---------- 13. LINKS ---------- */
+
+main a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+main a:hover {
+    color: var(--accent-orange);
+}
+
+
+/* ---------- 14. FOOTER ---------- */
+
+footer {
+    margin-top: 60px;
+    padding: 24px;
+
+    color: var(--text-muted);
+    text-align: center;
+
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* ---------- 15. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 11px;
+        font-size: 0.85rem;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    main form {
+        padding: 24px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* ---------- 16. ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   LIDAR INSIGHT — BRANDING AND NAVIGATION
+   ========================================================= */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 5%;
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-text h1 span {
+    color: var(--accent-cyan);
+}
+
+.brand-text p {
+    margin: 3px 0 0;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+
+/* Radar emblem */
+
+.radar-logo {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(53, 213, 232, 0.4);
+    border-radius: 50%;
+    background: rgba(53, 213, 232, 0.06);
+}
+
+.radar-ring {
+    position: absolute;
+    border: 1px solid rgba(53, 213, 232, 0.45);
+    border-radius: 50%;
+}
+
+.ring-one {
+    width: 18px;
+    height: 18px;
+}
+
+.ring-two {
+    width: 34px;
+    height: 34px;
+}
+
+.ring-three {
+    width: 48px;
+    height: 48px;
+}
+
+.radar-center {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    z-index: 2;
+}
+
+.radar-sweep {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    top: 4px;
+    left: 27px;
+    transform-origin: bottom left;
+    background: linear-gradient(
+        45deg,
+        rgba(53, 213, 232, 0.35),
+        transparent 70%
+    );
+    animation: radarSweep 4s linear infinite;
+}
+
+@keyframes radarSweep {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Navigation */
+
+.main-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 5%;
+    background: rgba(11, 17, 24, 0.9);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-links,
+.nav-account {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.main-navigation a {
+    color: var(--text-muted);
+    padding: 9px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.main-navigation a:hover {
+    color: var(--accent-cyan);
+    background: rgba(53, 213, 232, 0.09);
+}
+
+.main-navigation .nav-action {
+    color: #06151b;
+    background: var(--accent-cyan);
+}
+
+.main-navigation .nav-action:hover {
+    color: #06151b;
+    background: var(--accent-orange);
+}
+
+.user-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 0 8px;
+}
+
+
+/* Flash messages */
+
+.flash-container {
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+.flash-message {
+    color: var(--text-main);
+    background: rgba(53, 213, 232, 0.09);
+    border: 1px solid rgba(53, 213, 232, 0.25);
+    border-left: 4px solid var(--accent-cyan);
+}
+
+
+/* Footer */
+
+.site-footer {
+    margin-top: 70px;
+    padding: 30px 5% 15px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-brand span {
+    color: var(--accent-cyan);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer-brand p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 700px) {
+    .site-header,
+    .main-navigation {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .main-navigation {
+        flex-direction: column;
+    }
+
+    .nav-links,
+    .nav-account {
+        justify-content: center;
+    }
+
+    .header-status {
+        display: none;
+    }
+
+    .footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   HOME PAGE — LIDAR INSIGHT
+   ========================================================= */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 35px;
+
+    min-height: 430px;
+    padding: 45px 5%;
+    margin-bottom: 65px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(23, 37, 50, 0.95),
+        rgba(11, 17, 24, 0.7)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    overflow: hidden;
+    animation: pageEntrance 0.7s ease both;
+}
+
+.section-tag {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: var(--accent-cyan);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-content h2 {
+    max-width: 650px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.hero-content h2 span {
+    display: block;
+    color: var(--accent-cyan);
+}
+
+.hero-description {
+    max-width: 580px;
+    margin: 22px 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hero-button,
+.hero-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.hero-button {
+    color: #06151b !important;
+    background: var(--accent-cyan);
+}
+
+.hero-button:hover {
+    color: #06151b !important;
+    background: var(--accent-orange);
+    transform: translateY(-3px);
+}
+
+.hero-secondary {
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color);
+}
+
+.hero-secondary:hover {
+    color: var(--accent-cyan) !important;
+    border-color: var(--accent-cyan);
+}
+
+
+/* Hero radar visual */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.sensor-display {
+    position: relative;
+    width: min(290px, 75vw);
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(53, 213, 232, 0.25);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(53, 213, 232, 0.12),
+        rgba(53, 213, 232, 0.02) 65%,
+        transparent 70%
+    );
+
+    box-shadow: 0 0 65px rgba(53, 213, 232, 0.08);
+}
+
+.sensor-circle {
+    position: absolute;
+    border: 1px solid rgba(53, 213, 232, 0.35);
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 35%;
+    height: 35%;
+}
+
+.circle-two {
+    width: 65%;
+    height: 65%;
+}
+
+.circle-three {
+    width: 90%;
+    height: 90%;
+}
+
+.sensor-crosshair {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(53, 213, 232, 0.3);
+}
+
+.sensor-crosshair::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 290px;
+    left: 50%;
+    top: -145px;
+    background: rgba(53, 213, 232, 0.3);
+}
+
+.sensor-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 20px var(--accent-cyan);
+    animation: sensorPulse 2s infinite;
+}
+
+@keyframes sensorPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.6);
+        opacity: 0.65;
+    }
+}
+
+.sensor-label {
+    position: absolute;
+    color: var(--accent-cyan);
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+}
+
+.label-top {
+    top: 17%;
+}
+
+.label-bottom {
+    bottom: 17%;
+}
+
+
+/* Overview section */
+
+.home-section,
+.dataset-section {
+    margin-bottom: 65px;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin-bottom: 10px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.overview-card {
+    padding: 25px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    transition: 0.3s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-cyan);
+}
+
+.overview-number {
+    margin-bottom: 20px;
+    color: var(--accent-cyan);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.overview-card h3 {
+    font-size: 1.1rem;
+}
+
+
+/* Dataset statistics */
+
+.dataset-section {
+    padding: 30px;
+    background: rgba(23, 37, 50, 0.65);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.dataset-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.dataset-stat {
+    padding: 22px 12px;
+    text-align: center;
+    background: rgba(7, 13, 19, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.dataset-stat strong {
+    display: block;
+    color: var(--accent-cyan);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+.dataset-stat span {
+    display: block;
+    margin-top: 7px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.dataset-note {
+    margin: 18px 0 0;
+    font-size: 0.8rem;
+}
+
+
+/* Research note */
+
+.research-note {
+    padding: 35px;
+    margin-bottom: 50px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(53, 213, 232, 0.09),
+        rgba(23, 37, 50, 0.8)
+    );
+
+    border: 1px solid rgba(53, 213, 232, 0.2);
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: var(--radius);
+}
+
+.research-note-content {
+    max-width: 800px;
+}
+
+.research-note h2 {
+    margin-bottom: 12px;
+}
+
+.research-note a {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+
+/* Responsive home page */
+
+@media (max-width: 850px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dataset-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dataset-section,
+    .research-note {
+        padding: 20px;
+    }
+
+    .dataset-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =========================================================
+   ABOUT PAGE — RESEARCH DOCUMENTATION
+   ========================================================= */
+
+.about-hero {
+    padding: 45px;
+    margin-bottom: 55px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(23, 37, 50, 0.95),
+        rgba(11, 17, 24, 0.8)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    animation: pageEntrance 0.7s ease both;
+}
+
+.about-hero h2 {
+    max-width: 750px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+.about-hero h2 span {
+    display: block;
+    color: var(--accent-cyan);
+}
+
+.about-hero p {
+    max-width: 700px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-top: 18px;
+}
+
+.about-section {
+    margin-bottom: 60px;
+}
+
+.about-heading {
+    margin-bottom: 22px;
+}
+
+.about-heading h2 {
+    font-size: 1.8rem;
+}
+
+.about-panel {
+    padding: 28px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.about-panel p {
+    line-height: 1.9;
+}
+
+.about-panel h3 {
+    color: var(--accent-cyan);
+}
+
+
+/* Research questions */
+
+.research-question-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.question-card {
+    padding: 24px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    transition: 0.3s ease;
+}
+
+.question-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-cyan);
+}
+
+.question-card > span {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--accent-cyan);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.question-card h3 {
+    font-size: 1.1rem;
+}
+
+.question-card p {
+    margin-bottom: 0;
+}
+
+
+/* Dataset details */
+
+.dataset-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.dataset-details div {
+    padding: 17px;
+    background: rgba(7, 13, 19, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.dataset-details span,
+.dataset-details strong {
+    display: block;
+}
+
+.dataset-details span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.dataset-details strong {
+    margin-top: 5px;
+    color: var(--accent-cyan);
+    font-size: 1.1rem;
+}
+
+.about-note {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+
+/* Variable table */
+
+.variable-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.variable-table {
+    margin: 0;
+}
+
+.variable-table code {
+    color: var(--accent-orange);
+    background: rgba(255, 155, 84, 0.08);
+    padding: 3px 6px;
+    border-radius: 5px;
+}
+
+
+/* Methodology */
+
+.methodology-list {
+    display: grid;
+    gap: 14px;
+}
+
+.method-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+
+    padding: 22px;
+
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    transition: 0.25s ease;
+}
+
+.method-step:hover {
+    border-color: var(--accent-cyan);
+    transform: translateX(5px);
+}
+
+.method-step > span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: #06151b;
+    background: var(--accent-cyan);
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+.method-step h3 {
+    margin: 0 0 7px;
+    font-size: 1.1rem;
+}
+
+.method-step p {
+    margin: 0;
+}
+
+
+/* Limitations */
+
+.limitation-panel {
+    padding: 28px;
+
+    background: rgba(255, 155, 84, 0.06);
+    border: 1px solid rgba(255, 155, 84, 0.22);
+    border-left: 4px solid var(--accent-orange);
+
+    border-radius: var(--radius);
+}
+
+.limitation-panel h3 {
+    color: var(--accent-orange);
+}
+
+.limitation-panel li {
+    color: var(--text-muted);
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+
+/* Conclusion */
+
+.about-conclusion {
+    padding: 40px;
+    margin-bottom: 50px;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        rgba(53, 213, 232, 0.09),
+        rgba(23, 37, 50, 0.8)
+    );
+
+    border: 1px solid rgba(53, 213, 232, 0.2);
+    border-radius: 18px;
+}
+
+.about-conclusion h2 {
+    font-size: 2rem;
+}
+
+.about-conclusion p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .research-question-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 500px) {
+    .dataset-details {
+        grid-template-columns: 1fr;
+    }
+
+    .method-step {
+        gap: 14px;
+        padding: 17px;
+    }
+
+    .about-conclusion {
+        padding: 25px;
+    }
+}
+
+
+/* =========================================================
+   CONTACT PAGE — PROJECT INFORMATION
+   ========================================================= */
+
+.contact-hero {
+    padding: 45px;
+    margin-bottom: 45px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(23, 37, 50, 0.95),
+        rgba(11, 17, 24, 0.8)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    animation: pageEntrance 0.7s ease both;
+}
+
+.contact-hero h2 {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+}
+
+.contact-hero h2 span {
+    color: var(--accent-cyan);
+}
+
+.contact-hero p {
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.contact-section {
+    margin-bottom: 55px;
+}
+
+.contact-heading {
+    margin-bottom: 22px;
+}
+
+.contact-heading h2 {
+    font-size: 1.8rem;
+}
+
+
+/* Project identity */
+
+.contact-panel {
+    padding: 28px;
+
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.project-identity {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.project-identity h2 {
+    margin: 0;
+    font-weight: 800;
+}
+
+.project-identity p {
+    margin: 5px 0 0;
+}
+
+.contact-symbol {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(53, 213, 232, 0.3);
+    border-radius: 18px;
+
+    background: rgba(53, 213, 232, 0.07);
+}
+
+.contact-radar {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--accent-cyan);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-radar::before,
+.contact-radar::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(53, 213, 232, 0.5);
+    border-radius: 50%;
+}
+
+.contact-radar::before {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-radar::after {
+    width: 14px;
+    height: 14px;
+}
+
+.contact-radar span {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+
+/* Information cards */
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.contact-info-card {
+    padding: 25px;
+
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+
+    transition: 0.3s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-cyan);
+}
+
+.info-number {
+    display: block;
+    margin-bottom: 18px;
+
+    color: var(--accent-cyan);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.contact-info-card h3 {
+    font-size: 1.1rem;
+}
+
+.contact-info-card p {
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+
+/* Technology stack */
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.technology-list span {
+    padding: 10px 17px;
+
+    color: var(--accent-cyan);
+    background: rgba(53, 213, 232, 0.07);
+
+    border: 1px solid rgba(53, 213, 232, 0.22);
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.technology-list span:hover {
+    color: var(--bg-main);
+    background: var(--accent-cyan);
+    transform: translateY(-3px);
+}
+
+
+/* Research disclaimer */
+
+.contact-disclaimer {
+    padding: 35px;
+    margin-bottom: 50px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(53, 213, 232, 0.08),
+        rgba(23, 37, 50, 0.8)
+    );
+
+    border: 1px solid rgba(53, 213, 232, 0.2);
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: var(--radius);
+}
+
+.contact-disclaimer h2 {
+    font-size: 1.8rem;
+}
+
+.contact-disclaimer p {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+.contact-disclaimer a {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .contact-hero {
+        padding: 28px;
+    }
+
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-identity {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

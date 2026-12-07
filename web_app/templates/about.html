@@ -1,0 +1,651 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About the Research | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<!-- ========================================== -->
+<!-- 1. PAGE INTRODUCTION -->
+<!-- ========================================== -->
+
+<section class="about-hero">
+
+    <span class="section-tag">ABOUT THE PROJECT</span>
+
+    <h2>
+        Exploring LiDAR
+        <span>Return Signal Behaviour</span>
+    </h2>
+
+    <p>
+        An exploratory study investigating the relationship between
+        LiDAR return signal strength, measurement range, and
+        ambient-light conditions.
+    </p>
+
+    <p class="about-note">
+        Research Topic ID: <strong>AUT-01</strong>
+    </p>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 2. RESEARCH OBJECTIVE -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">01 / RESEARCH OBJECTIVE</span>
+        <h2>Why this study?</h2>
+    </div>
+
+    <div class="about-panel">
+
+        <p>
+            LiDAR (Light Detection and Ranging) sensors measure
+            distances by emitting laser pulses and analysing
+            the reflected signals received from surrounding objects.
+            The recorded characteristics of these returns can vary
+            depending on measurement distance, target properties,
+            and environmental conditions.
+        </p>
+
+        <p>
+            This project examines how recorded return intensity
+            relates to measurement range and ambient-light
+            measurements using an existing Ouster LiDAR dataset.
+        </p>
+
+        <p>
+            Statistical analysis and data visualization are used
+            to identify patterns, compare measurement groups,
+            and examine changes across recorded scans.
+        </p>
+
+        <p class="mb-0">
+            The primary objective is to understand observable
+            relationships within the selected dataset rather
+            than establish a causal relationship between
+            environmental conditions and LiDAR signal behaviour.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 3. RESEARCH QUESTIONS -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">02 / RESEARCH QUESTIONS</span>
+        <h2>What are we investigating?</h2>
+    </div>
+
+    <div class="research-question-grid">
+
+        <div class="question-card">
+
+            <span>Q1</span>
+
+            <h3>Measurement Range</h3>
+
+            <p>
+                How does LiDAR return intensity vary with
+                measurement distance?
+            </p>
+
+        </div>
+
+
+        <div class="question-card">
+
+            <span>Q2</span>
+
+            <h3>Ambient-Light Conditions</h3>
+
+            <p>
+                What relationship exists between recorded
+                ambient-light measurements and return intensity?
+            </p>
+
+        </div>
+
+
+        <div class="question-card">
+
+            <span>Q3</span>
+
+            <h3>Signal Behaviour</h3>
+
+            <p>
+                What patterns can be observed through statistical
+                comparisons and time-based analysis?
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 4. DATASET INFORMATION -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">03 / DATA SOURCE</span>
+        <h2>Dataset Information</h2>
+    </div>
+
+    <div class="about-panel">
+
+        <h3>Ouster LiDAR Drives Dataset</h3>
+
+        <p>
+            The study uses a highway recording from the
+            Ouster LiDAR Drives dataset, which contains recorded
+            LiDAR scans and associated point measurements.
+        </p>
+
+        <div class="dataset-details">
+
+            <div>
+                <span>Dataset Repository</span>
+                <strong>AD-Assurance-Lab</strong>
+            </div>
+
+            <div>
+                <span>Collection</span>
+                <strong>Highway 2020</strong>
+            </div>
+
+            <div>
+                <span>Sensor Model</span>
+                <strong>Ouster OS1-64</strong>
+            </div>
+
+            <div>
+                <span>Recording Environment</span>
+                <strong>Highway</strong>
+            </div>
+
+            <div>
+                <span>Number of Scans</span>
+                <strong>1,342</strong>
+            </div>
+
+            <div>
+                <span>Recording Duration</span>
+                <strong>134.3 seconds</strong>
+            </div>
+
+            <div>
+                <span>Total Valid Returns</span>
+                <strong>36,577,987</strong>
+            </div>
+
+            <div>
+                <span>Point-Level Sample</span>
+                <strong>365,775</strong>
+            </div>
+
+        </div>
+
+        <p class="about-note">
+            Source repository:
+            <code>AD-Assurance-Lab/ouster-lidar-drives</code>
+        </p>
+
+        <p class="about-note">
+            Dataset collection:
+            <code>highway_2020/radar_lidar_highway/</code>
+        </p>
+
+        <p class="about-note mb-0">
+            Point-level statistical analysis uses a reproducible
+            1% random sample of valid returns. Scan-level summaries
+            are calculated using all valid returns in each scan.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 5. ANALYSIS VARIABLES -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">04 / ANALYSIS VARIABLES</span>
+        <h2>What data is being examined?</h2>
+    </div>
+
+    <div class="variable-table-wrapper">
+
+        <table class="variable-table">
+
+            <thead>
+
+                <tr>
+                    <th>Variable</th>
+                    <th>Dataset Field</th>
+                    <th>Measurement Scale</th>
+                    <th>Purpose</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Measurement Range</td>
+                    <td><code>range_mm</code></td>
+                    <td>Millimetres (mm)</td>
+                    <td>
+                        Distance measurement between the sensor
+                        and detected point.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Return Intensity</td>
+                    <td><code>intensity</code></td>
+                    <td>Sensor-reported values</td>
+                    <td>
+                        Indicator of the received LiDAR
+                        return signal strength.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Ambient-Light Measurement</td>
+                    <td><code>noise</code></td>
+                    <td>Dataset-specific sensor values</td>
+                    <td>
+                        Ambient-light measurement used in
+                        the selected dataset.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Reflectivity</td>
+                    <td><code>reflectivity</code></td>
+                    <td>Calibrated sensor values</td>
+                    <td>
+                        Additional surface-related measurement
+                        considered during statistical analysis.
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Timestamp</td>
+                    <td><code>timestamp_ns</code></td>
+                    <td>Nanoseconds (ns)</td>
+                    <td>
+                        Temporal reference for scan-level
+                        analysis and visualization.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="about-note">
+        Intensity is not a direct confidence measurement.
+        The ambient-light variable refers to the dataset's
+        recorded noise field as interpreted for this study.
+        Sensor-reported values are not assigned physical units
+        without supporting documentation.
+    </p>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 6. DATA PREPROCESSING -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">05 / DATA PREPROCESSING</span>
+        <h2>Preparing the measurements</h2>
+    </div>
+
+    <div class="methodology-list">
+
+        <div class="method-step">
+
+            <span>01</span>
+
+            <div>
+
+                <h3>Dataset Loading</h3>
+
+                <p>
+                    Load the four Parquet files containing the
+                    recorded highway LiDAR measurements.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="method-step">
+
+            <span>02</span>
+
+            <div>
+
+                <h3>Valid Return Filtering</h3>
+
+                <p>
+                    Retain measurements with a positive
+                    range value using the condition
+                    <code>range_mm &gt; 0</code>.
+                    This excludes invalid or zero-range point slots.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="method-step">
+
+            <span>03</span>
+
+            <div>
+
+                <h3>Analytical Sampling</h3>
+
+                <p>
+                    Select a reproducible 1% random sample
+                    of valid returns using random seed 42.
+                    This produces 365,775 observations for
+                    point-level statistical analysis.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="method-step">
+
+            <span>04</span>
+
+            <div>
+
+                <h3>Scan-Level Processing</h3>
+
+                <p>
+                    Calculate per-scan summaries using all
+                    valid returns in each recorded scan.
+                    These summaries are used for temporal analysis.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 7. STATISTICAL METHODOLOGY -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">06 / STATISTICAL METHODS</span>
+        <h2>How the measurements are analysed</h2>
+    </div>
+
+    <div class="about-panel">
+
+        <h3>Descriptive Statistics</h3>
+
+        <p>
+            Calculate the minimum, maximum, mean, variance,
+            standard deviation, median, quartiles, interquartile
+            range, and skewness to describe the distribution
+            of the selected measurement variables.
+        </p>
+
+        <hr>
+
+        <h3>Pearson Correlation</h3>
+
+        <p>
+            Calculate Pearson correlation coefficients to
+            examine the direction and strength of linear
+            associations between selected variables.
+        </p>
+
+        <hr>
+
+        <h3>Interquartile Range Outlier Assessment</h3>
+
+        <p>
+            Identify potential statistical outliers using
+            the IQR method. The lower and upper fences are
+            calculated using:
+        </p>
+
+        <p>
+            <strong>Lower Fence:</strong>
+            Q1 - 1.5 × IQR
+        </p>
+
+        <p>
+            <strong>Upper Fence:</strong>
+            Q3 + 1.5 × IQR
+        </p>
+
+        <p>
+            Flagged observations are retained rather than
+            automatically removed because unusual measurements
+            may still represent valid LiDAR returns.
+        </p>
+
+        <hr>
+
+        <h3>Group Comparisons</h3>
+
+        <p>
+            Compare mean return intensity and standard deviation
+            across measurement-range and ambient-light groups.
+            This helps reveal differences in recorded signal
+            behaviour across selected measurement categories.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 8. VISUALIZATION METHODOLOGY -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">07 / DATA VISUALIZATION</span>
+        <h2>Presenting the results</h2>
+    </div>
+
+    <div class="about-panel">
+
+        <h3>Static Visualizations</h3>
+
+        <p>
+            Static graphs are used to present relationships
+            and comparisons identified during statistical analysis.
+            These include:
+        </p>
+
+        <ul>
+
+            <li>
+                Range versus return intensity.
+            </li>
+
+            <li>
+                Return intensity across measurement-range groups.
+            </li>
+
+            <li>
+                Return intensity across ambient-light groups.
+            </li>
+
+        </ul>
+
+        <hr>
+
+        <h3>Temporal Animations</h3>
+
+        <p>
+            Animated visualizations present changes across
+            recorded scans. The dashboard includes:
+        </p>
+
+        <ul>
+
+            <li>
+                Return intensity over time.
+            </li>
+
+            <li>
+                Ambient-light measurements and return intensity
+                over time.
+            </li>
+
+        </ul>
+
+        <p class="mb-0">
+            Playback controls allow users to play, pause,
+            restart, and navigate through the animation frames.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 9. STUDY LIMITATIONS -->
+<!-- ========================================== -->
+
+<section class="about-section">
+
+    <div class="about-heading">
+        <span class="section-tag">08 / STUDY LIMITATIONS</span>
+        <h2>Understanding the scope</h2>
+    </div>
+
+    <div class="limitation-panel">
+
+        <h3>Important Research Considerations</h3>
+
+        <ul>
+
+            <li>
+                The dataset does not provide a direct LiDAR
+                confidence measurement.
+            </li>
+
+            <li>
+                Return intensity is used as a signal-strength
+                indicator, not as a direct confidence score.
+            </li>
+
+            <li>
+                Correlation indicates statistical association
+                and does not establish causation.
+            </li>
+
+            <li>
+                Surface reflectivity, material properties,
+                incidence angle, and scene composition may
+                influence the observed return intensity.
+            </li>
+
+            <li>
+                The analysis uses a single highway recording.
+                Findings should not automatically be generalized
+                to every LiDAR sensor or environment.
+            </li>
+
+            <li>
+                The point-level analysis uses a 1% sample.
+                Its results may differ from statistics calculated
+                using the entire valid-return dataset.
+            </li>
+
+            <li>
+                Measurements within the same scan may be related.
+                Point-level observations should not automatically
+                be treated as independent experimental samples.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- 10. FINAL SECTION -->
+<!-- ========================================== -->
+
+<section class="about-conclusion">
+
+    <span class="section-tag">CONTINUE EXPLORING</span>
+
+    <h2>Explore the analysis.</h2>
+
+    <p>
+        View the statistical results, visualizations, and
+        recorded signal behaviour through the project dashboard.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('dashboard') }}" class="hero-button">
+            Open Dashboard →
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}" class="hero-button">
+            Login to Continue →
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

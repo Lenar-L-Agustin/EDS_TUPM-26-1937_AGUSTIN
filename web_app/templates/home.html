@@ -1,0 +1,303 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="section-tag">
+            LIDAR DATA ANALYSIS PROJECT
+        </span>
+
+        <h2>
+            Analysis of LiDAR Return Signal Strength
+            <span>Measurement Range & Ambient-Light Conditions</span>
+        </h2>
+
+        <p class="hero-description">
+            An exploratory engineering research project examining
+            how measurement range and recorded ambient-light
+            conditions relate to LiDAR return signal strength
+            using real-world sensor data.
+        </p>
+
+        <div class="hero-actions">
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="hero-button">
+                    Explore Dashboard →
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="hero-button">
+                    Access Dashboard →
+                </a>
+
+                <a href="{{ url_for('about') }}" class="hero-secondary">
+                    Learn About the Project
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="sensor-display">
+            <div class="sensor-circle circle-one"></div>
+            <div class="sensor-circle circle-two"></div>
+            <div class="sensor-circle circle-three"></div>
+
+            <div class="sensor-crosshair"></div>
+            <div class="sensor-dot"></div>
+
+            <span class="sensor-label label-top">
+                RANGE ANALYSIS
+            </span>
+
+            <span class="sensor-label label-bottom">
+                SIGNAL MONITORING
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT IDENTIFICATION -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <span class="section-tag">PROJECT IDENTIFICATION</span>
+        <h2>Research Information</h2>
+
+        <p>
+            Basic information identifying the research project
+            and its assigned topic.
+        </p>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="overview-number">01</div>
+            <h3>Research Title</h3>
+            <p>
+                Analysis of LiDAR Return Signal Strength in
+                Relation to Measurement Range and Ambient-Light
+                Conditions.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-number">02</div>
+            <h3>Assigned Topic ID</h3>
+            <p>
+                AUT-01
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-number">03</div>
+            <h3>Research Domain</h3>
+            <p>
+                LiDAR sensor data analysis, statistical
+                investigation, and engineering visualisation.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ENGINEERING PROBLEM -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <span class="section-tag">ENGINEERING PROBLEM</span>
+        <h2>Why is this being investigated?</h2>
+
+        <p>
+            LiDAR sensors generate distance measurements and
+            return-signal information from detected objects.
+            However, the recorded signal intensity can vary
+            across measurement conditions.
+        </p>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <div class="overview-number">01</div>
+            <h3>Measurement Distance</h3>
+            <p>
+                Investigate how the distance between the sensor
+                and detected objects is associated with changes
+                in return intensity.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-number">02</div>
+            <h3>Ambient-Light Measurements</h3>
+            <p>
+                Examine whether recorded ambient-light values
+                are associated with variations in LiDAR
+                return intensity.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <div class="overview-number">03</div>
+            <h3>Signal Interpretation</h3>
+            <p>
+                Use statistical analysis to identify patterns
+                and limitations when interpreting LiDAR
+                return-signal measurements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPLICATION PURPOSE -->
+<section class="research-note">
+
+    <div class="research-note-content">
+
+        <span class="section-tag">APPLICATION PURPOSE</span>
+
+        <h2>What does LiDAR Insight do?</h2>
+
+        <p>
+            LiDAR Insight is a web-based research application
+            developed using Python and Flask. It provides an
+            organised environment for examining the selected
+            LiDAR dataset, viewing statistical results,
+            comparing measurement groups, and exploring
+            research visualisations.
+        </p>
+
+        <p>
+            Its purpose is to make the data-processing and
+            analysis results accessible through an interactive
+            dashboard while supporting the documentation
+            and interpretation of the research findings.
+        </p>
+
+        <a href="{{ url_for('about') }}">
+            Explore the methodology →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DATASET SNAPSHOT -->
+<section class="dataset-section">
+
+    <div class="section-heading">
+        <span class="section-tag">DATASET SNAPSHOT</span>
+        <h2>Inside the Dataset</h2>
+
+        <p>
+            The research uses a recorded Ouster LiDAR highway
+            dataset containing point-cloud measurements.
+        </p>
+    </div>
+
+    <div class="dataset-grid">
+
+        <div class="dataset-stat">
+            <strong>1,342</strong>
+            <span>LiDAR Scans</span>
+        </div>
+
+        <div class="dataset-stat">
+            <strong>134.3s</strong>
+            <span>Recording Duration</span>
+        </div>
+
+        <div class="dataset-stat">
+            <strong>36.58M</strong>
+            <span>Valid Returns</span>
+        </div>
+
+        <div class="dataset-stat">
+            <strong>365,775</strong>
+            <span>Sampled Observations</span>
+        </div>
+
+    </div>
+
+    <p class="dataset-note">
+        Note: The point-level statistical analysis uses a
+        reproducible 1% sample of valid returns, selected
+        using random seed 42. A valid return is identified
+        using the condition range_mm > 0.
+    </p>
+
+</section>
+
+
+<!-- RESEARCH SCOPE -->
+<section class="home-section">
+
+    <div class="section-heading">
+        <span class="section-tag">RESEARCH SCOPE</span>
+        <h2>What are we measuring?</h2>
+
+        <p>
+            The study focuses on selected measurements
+            recorded by the LiDAR sensor.
+        </p>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <h3>Range</h3>
+            <p>
+                The measured distance from the sensor to
+                a detected point, expressed in millimetres.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <h3>Intensity</h3>
+            <p>
+                The recorded LiDAR return intensity, used
+                as an indicator of received signal strength.
+            </p>
+        </div>
+
+        <div class="overview-card">
+            <h3>Ambient Light</h3>
+            <p>
+                The ambient-light measurement recorded
+                alongside the LiDAR return data.
+            </p>
+        </div>
+
+    </div>
+
+    <p class="dataset-note">
+        Research limitation: Return intensity is not a direct
+        measurement of LiDAR confidence. The study examines
+        statistical associations and does not establish
+        causation between the selected variables.
+    </p>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Account | LiDAR Insight{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Create an Account</h2>
+                        <p class="text-muted">
+                            Register to access the LiDAR research dashboard.
+                        </p>
+                    </div>
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+
+                        <!-- EMAIL -->
+                        <div class="mb-3">
+                            {{ form.email.label(class="form-label") }}
+
+                            {{ form.email(
+                                class="form-control",
+                                placeholder="Enter your email address",
+                                autocomplete="email"
+                            ) }}
+
+                            {% for error in form.email.errors %}
+                                <small class="text-danger d-block">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+
+                            <small class="text-muted">
+                                {{ form.email.description }}
+                            </small>
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="mb-3">
+                            {{ form.password.label(class="form-label") }}
+
+                            {{ form.password(
+                                class="form-control",
+                                placeholder="Create a password",
+                                autocomplete="new-password"
+                            ) }}
+
+                            {% for error in form.password.errors %}
+                                <small class="text-danger d-block">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="mb-4">
+                            {{ form.confirm_password.label(class="form-label") }}
+
+                            {{ form.confirm_password(
+                                class="form-control",
+                                placeholder="Confirm your password",
+                                autocomplete="new-password"
+                            ) }}
+
+                            {% for error in form.confirm_password.errors %}
+                                <small class="text-danger d-block">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- REGISTER BUTTON -->
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center mb-0">
+                        Already have an account?
+                        <a href="{{ url_for('login') }}">Sign in</a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

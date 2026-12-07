@@ -1,0 +1,8 @@
+Metric,Variable,Count,Percentage,Handling
+Missing Values,range,0,0.0,Retained; no automatic removal
+Missing Values,intensity,0,0.0,Retained; no automatic removal
+Missing Values,reflectivity,0,0.0,Retained; no automatic removal
+Missing Values,ambient_light,0,0.0,Retained; no automatic removal
+Rows With Missing Values,All Variables,0,0.0,Retained; no automatic removal
+Completely Duplicated Rows,All Four Variables,23,0.00628801859066366,Retained; no automatic removal
+Total Sampled Observations,All Variables,365775,100.0,Analysed
